@@ -52,7 +52,7 @@
 
 ## 3 代码实现与执行
 
-脚本位于 `nexis_code/chapt/basics_pick_and_place/basics_pick_and_place.py`，运行说明见脚本头部注释。
+脚本位于 `~/Nexis_Code/chapt/basics_pick_and_place/basics_pick_and_place.py`，运行说明见脚本头部注释。
 
 ### 3.1 核心代码
 
@@ -323,7 +323,7 @@ def finish_task(arm, samples: list, rows: list) -> None:
 4. 清空机械臂工作范围内的人员与障碍物，确保环境安全并备好急停措施。
 
 ```bash
-cd <仓库路径>/nexis_code && uv sync
+cd ~/Nexis_Code && uv sync
 uv run python chapt/basics_pick_and_place/basics_pick_and_place.py rebot_arm_b601_dm
 ```
 
@@ -362,7 +362,7 @@ uv run python chapt/basics_pick_and_place/basics_pick_and_place.py rebot_arm_b60
 
 **逐段汇总表**在终端打印，九个动作段各占一行，各列分别为：是否运动到位、位置姿态误差、运动耗时。
 
-**数据文件**由函数 `report_results` 在机械臂回零失能之后保存到脚本同级的 `output/` 目录（`nexis_code/chapt/basics_pick_and_place/output/`），每次运行时会覆盖之前的结果：
+**数据文件**由函数 `report_results` 在机械臂回零失能之后保存到脚本同级的 `output/` 目录（`~/Nexis_Code/chapt/basics_pick_and_place/output/`），每次运行时会覆盖之前的结果：
 
 | 文件 | 内容 |
 |:---:|:---:|

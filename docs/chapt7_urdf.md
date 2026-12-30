@@ -737,7 +737,7 @@ $$
 
 **4. 整理文件与网格引用**
 
-将 `urdf/` 和 `meshes/` 一起放入 `nexis_code/nexis_core/robot_model/<型号>/`。配套模型的目录如下。
+将 `urdf/` 和 `meshes/` 一起放入 `Nexis_Code/nexis_core/robot_model/<型号>/`。配套模型的目录如下。
 
 ```text
 rebot_arm_b601_dm/

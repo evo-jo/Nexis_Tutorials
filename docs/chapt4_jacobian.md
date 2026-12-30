@@ -132,7 +132,7 @@ $$
 
 这正是矩阵乘法 `V = J @ dq` 所完成的计算。关节速度的绝对值决定对应贡献的大小，正负号决定其方向。
 
-> 🧭 **在 Demo 中观察**：进入 `nexis_code` 后运行 `uv run python chapt/chapt4/chapt4_jacobian_singularity_statics_demo.py`，选择“雅可比”模式。先只改变一个关节速度，确认末端速度来自对应列；再同时改变多个关节速度，观察各列贡献怎样叠加成最终的末端速度。
+> 🧭 **在 Demo 中观察**：进入 `Nexis_Code` 后运行 `uv run python chapt/chapt4/chapt4_jacobian_singularity_statics_demo.py`，选择“雅可比”模式。先只改变一个关节速度，确认末端速度来自对应列；再同时改变多个关节速度，观察各列贡献怎样叠加成最终的末端速度。
 
 <details class="tutorial-details" markdown="1">
 <summary>拓展：转动关节的一列从哪里来</summary>
@@ -345,7 +345,7 @@ print("保持平衡所需的电机力矩：", tau_motor)
 
 ## 4 本章实践：由关节力矩估计末端负载
 
-本节在真机上完成末端负载估计实验。机械臂先在空载状态下测量各关节力矩，再安装末端负载并重复测量，最后根据两轮测量的力矩差估计负载质量。完整程序位于 `nexis_code/chapt/chapt4/chapt4_payload_mass_estimation_hardware_demo.py`。
+本节在真机上完成末端负载估计实验。机械臂先在空载状态下测量各关节力矩，再安装末端负载并重复测量，最后根据两轮测量的力矩差估计负载质量。完整程序位于 `Nexis_Code/chapt/chapt4/chapt4_payload_mass_estimation_hardware_demo.py`。
 
 ### 4.1 实验思路
 
@@ -374,7 +374,7 @@ $$
 7. 机械臂回到 home 后托住负载，再按提示张开夹爪。
 
 ```bash
-cd nexis_code
+cd Nexis_Code
 uv sync
 uv run python chapt/chapt4/chapt4_payload_mass_estimation_hardware_demo.py rebot_arm_b601_dm
 

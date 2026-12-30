@@ -1,13 +1,13 @@
 # 程序代码库
 
-`nexis_code`（Nexis Code）是 Nexis 机械臂及配套教程的 Python 代码库，包含核心库 `nexis_core`、快速上手例程、各章示例和测试程序。机械臂对象由核心库的工厂函数 `nexArm` 创建（类 `NexArm`）；`nexarm` 仅作为这些代码名及配置键出现，不是项目或机械臂的简称。通过 `NexArm` 对象，可以离线计算末端位姿、求解关节角，也可以连接真机，读取关节状态、控制机械臂和末端执行器。
+`Nexis_Code`（Nexis Code）是 Nexis 机械臂及配套教程的 Python 代码库，包含核心库 `nexis_core`、快速上手例程、各章示例和测试程序。机械臂对象由核心库的工厂函数 `nexArm` 创建（类 `NexArm`）；`nexarm` 仅作为这些代码名及配置键出现，不是项目或机械臂的简称。通过 `NexArm` 对象，可以离线计算末端位姿、求解关节角，也可以连接真机，读取关节状态、控制机械臂和末端执行器。
 
 核心库 `nexis_core` 按型号加载机械臂模型、硬件后端和机器人学算法，为不同型号机械臂提供统一的操作接口。臂运行时可切换算法、查看运动轨迹，也可设置安全监视与响应规则。接入新型号和新算法的步骤见第 5 节和第 6 节。
 
-## 1 `nexis_code` 目录结构
+## 1 `Nexis_Code` 目录结构
 
 ```text
-nexis_code/
+Nexis_Code/
 ├── .agents/
 │   └── skills/                               # 型号接入、算法扩展与 ROS2 技能
 ├── chapt/                                    # 教程各章的配套程序
@@ -353,7 +353,7 @@ arm.stop_motion_fsm()
 | [硬件后端](#52) | 电机型号、通信协议、ID 地址等，建立与电机的硬件通讯 | `backend/backend_*.py` 和 `backend/__init__.py` |
 | [型号配置](#53) | 零位、限位、工具位置、home 位形和算法等配置，便于灵活调参 | `config/<型号>.yaml` |
 
-以 `nexis_code/` 为工作目录，`.agents/skills/` 下的 `nexis-arm-creator` 可由 Agent 协助完成新型号的接入：
+以 `~/Nexis_Code/` 为工作目录，`.agents/skills/` 下的 `nexis-arm-creator` 可由 Agent 协助完成新型号的接入：
 
 使用编程 Agent 接入新型号的参考提示词（先完善方括号中内容）：
 
@@ -396,13 +396,14 @@ URDF 描述连杆的连接关系、关节运动方向和范围，STL 网格描�
 
 ### 5.4 测试硬件后端与整臂
 
-首次运行前，先按[快速上手](quick_start.md#71)准备环境，在 `nexis_code/` 下执行 `uv sync`。
+首次运行前，先按[快速上手](quick_start.md#71)准备环境，在 `~/Nexis_Code/` 下执行 `uv sync`。
 
 **离线测试**
 
 以 `rebot_arm_b601_dm` 为例，运行第一条命令，确认“测试组或编号”为 `offline`，点击“运行测试”。窗口和终端均显示结果。后端测试通过后，关闭，再测试整臂。
 
 ```bash
+cd ~/Nexis_Code
 uv run python test/backend_test.py --sub backend_rebot_arm_b601_dm --step offline
 uv run python test/nexarm_test.py --model rebot_arm_b601_dm --step offline
 ```
@@ -415,6 +416,7 @@ uv run python test/nexarm_test.py --model rebot_arm_b601_dm --step offline
 仅在终端中运行的离线测试（--headless）：
 
 ```bash
+cd ~/Nexis_Code
 uv run python test/backend_test.py --headless --sub backend_rebot_arm_b601_dm --step offline
 uv run python test/nexarm_test.py --headless --model rebot_arm_b601_dm --step offline
 ```
@@ -426,6 +428,7 @@ uv run python test/nexarm_test.py --headless --model rebot_arm_b601_dm --step of
 可用 `--list` 查看测试编号，`--help` 查看参数说明：
 
 ```bash
+cd ~/Nexis_Code
 uv run python test/backend_test.py --list
 uv run python test/nexarm_test.py --list
 ```
@@ -433,6 +436,7 @@ uv run python test/nexarm_test.py --list
 同样以 `rebot_arm_b601_dm` 为例，如下两条命令分别进行后端和整臂测试。
 
 ```bash
+cd ~/Nexis_Code
 uv run python test/backend_test.py --sub backend_rebot_arm_b601_dm --step connect,read # 须先完成标定
 uv run python test/nexarm_test.py --model rebot_arm_b601_dm --step 10 # 须先完成第一行测试验收
 ```
@@ -449,7 +453,7 @@ uv run python test/nexarm_test.py --model rebot_arm_b601_dm --step 10 # 须先�
 
 已加载的算法可按[第 4.4 节](#44)切换，无需改动。新算法以正运动学为例，介绍如何离线实现、注册、配置和测试新求解器。
 
-本节同样以 `nexis_code/` 为工作目录（先执行 `uv sync`），使用编程 Agent 接入新型号的参考提示词（先完善方括号中内容）：
+本节同样以 `~/Nexis_Code/` 为工作目录（先执行 `uv sync`），使用编程 Agent 接入新型号的参考提示词（先完善方括号中内容）：
 
 ```text
 请用 nexis-robotics-creator 为 [特定型号名、或全部型号] 添加 [算法名]。
@@ -511,6 +515,7 @@ cp .agents/skills/nexis-robotics-creator/assets/fkine_solver_template.py nexis_c
 测试示例：
 
 ```bash
+cd ~/Nexis_Code
 uv run python test/fkine_test.py rebot_arm_b601_dm  # 人工测试：可视化 GUI
 uv run python test/fkine_test.py rebot_arm_b601_dm --headless # CLI 无头测试
 ```

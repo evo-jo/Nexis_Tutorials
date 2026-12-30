@@ -157,7 +157,7 @@ $$
 运行：
 
 ```bash
-cd nexis_code
+cd Nexis_Code
 uv sync
 uv run python chapt/chapt6/chapt6_joint_pid_response_demo.py
 ```
@@ -302,6 +302,7 @@ TrajFrame(q, dq, tau) → JointPositionVelocityController → send_mit_arm
 离线验证命令为：
 
 ```bash
+cd Nexis_Code
 uv run python test/ctrl_test.py rebot_arm_b601_dm
 uv run python test/ctrl_test.py rebot_arm_b601_dm --headless
 ```
@@ -309,6 +310,7 @@ uv run python test/ctrl_test.py rebot_arm_b601_dm --headless
 真机展示命令为：
 
 ```bash
+cd Nexis_Code
 uv run python chapt/chapt6/chapt6_joint_control_modes_hardware_demo.py \
     rebot_arm_b601_dm --joint 1 --angle-deg 2
 ```
@@ -484,7 +486,7 @@ $$
 
 本章实践只进行阻尼拖动：机械臂回到 Home 后，脚本在章节内实现一次与核心库 `JointDragTeachController` 等效的控制律，用手缓慢推动连杆，直观感受重力补偿、关节阻尼和平衡点跟随。本实践不记录示教轨迹，也不进行轨迹回放。
 
-对应脚本位于 `nexis_code/chapt/chapt6/chapt6_drag_teach_hardware_demo.py`，使用说明见脚本头部注释。
+对应脚本位于 `Nexis_Code/chapt/chapt6/chapt6_drag_teach_hardware_demo.py`，使用说明见脚本头部注释。
 
 ### 5.1 实验原理
 
@@ -517,12 +519,14 @@ $$
 连接机械臂并运行脚本：
 
 ```bash
+cd Nexis_Code
 uv run python chapt/chapt6/chapt6_drag_teach_hardware_demo.py rebot_arm_b601_dm
 ```
 
 默认阻尼拖动持续 20 s。可以通过参数调整体验时间：
 
 ```bash
+cd Nexis_Code
 uv run python chapt/chapt6/chapt6_drag_teach_hardware_demo.py rebot_arm_b601_dm --duration 30
 ```
 

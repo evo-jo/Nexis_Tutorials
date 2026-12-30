@@ -24,13 +24,15 @@
 ### 2.2 拉取代码
 
 ```shell
+cd ~
 git clone https://github.com/evo-jo/Nexis_Code.git
-cd Nexis_Code
+cd ~/Nexis_Code
 ```
 
 ### 2.3 创建环境并安装依赖
 
 ```shell
+cd ~/Nexis_Code
 uv sync   # 创建 .venv + 按 uv.lock 安装全部依赖 + 可编辑安装 nexis_core
 source .venv/bin/activate
 ```

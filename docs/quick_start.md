@@ -101,13 +101,13 @@
 
 ### 7.1 环境准备（仅首次）
 
-以下例程均在 `nexis_code/` 目录下运行，首次使用请先完成环境准备：
+以下例程均在 `Nexis_Code` 目录下运行，首次使用请先完成环境准备：
 
 ```bash
 cd ~
 # 克隆机械臂代码仓库
 git clone https://github.com/evo-jo/Nexis_Code.git
-cd Nexis_Code
+cd ~/Nexis_Code
 curl -LsSf https://astral.sh/uv/install.sh | sh # 若电脑未安装 uv 则先安装 uv，已安装则跳过
 uv sync                    # 创建环境并安装全部依赖
 ```
@@ -116,7 +116,7 @@ uv sync                    # 创建环境并安装全部依赖
 
 ### 7.2 全部例程一览表
 
-快速上手的示例程序位于 `nexis_code/quick_start/`；所有例程的功能介绍和运行方式均位于对应代码文件头部的注释文档中。
+快速上手的示例程序位于 `~/Nexis_Code/quick_start/`；所有例程的功能介绍和运行方式均位于对应代码文件头部的注释文档中。
 
 | 例程 | 运行条件 | 启动命令 | 说明 |
 |:---:|:---:|:---:|:---:|

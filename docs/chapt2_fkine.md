@@ -156,7 +156,7 @@ $$
 | 纯旋转（绕单轴） | 左上 $3\times3$ 旋转块 | $\{B\}$ 原地转动、$P$ 随之绕 $\{B\}$ 原点转 |
 | 复合变换 | 同时改位置与姿态 | $\{B\}$ 边移边转、$P$ 跟随到新位置 |
 
-对应脚本位于 `nexis_code/chapt/chapt2/chapt2_T_demo.py`，使用说明见脚本头部注释。
+对应脚本位于 `Nexis_Code/chapt/chapt2/chapt2_T_demo.py`，使用说明见脚本头部注释。
 
 > 💡 建议先手改矩阵数字或点坐标，预测 $\{B\}$ 和 $P$ 在 $\{A\}$ 的位置，再点击"开始计算"核对结果，建立"矩阵数字"与"空间运动"的直觉；若左上 $3\times3$ 旋转矩阵不满足正交约束（三轴须单位长且两两垂直），程序会自动归一正交化并提示。
 
@@ -328,7 +328,7 @@ $$
 
 万向锁：点**万向锁示例**填入 $(30°, 90°, 60°)$ 计算，再把 RPY 改为 $(0°, 90°, 30°)$ 计算，两组 RPY 角度不同但**姿态相同**（其余三组表示形式的结果不变）。
 
-对应脚本位于 `nexis_code/chapt/chapt2/chapt2_R_demo.py`，使用说明见脚本头部注释。
+对应脚本位于 `Nexis_Code/chapt/chapt2/chapt2_R_demo.py`，使用说明见脚本头部注释。
 
 > 💡 建议先在一个面板手改数字、预测其余三种表示的计算结果，再点"开始计算"核对结果。
 
@@ -603,7 +603,7 @@ MDH 版是 4.2 节连乘公式的直接实现：
 | 3 | 位姿矩阵自基座系连乘 | $^0_e\bm{T}={}^0_n\bm{T}\,{}^n_e\bm{T}$ |
 | 4 | 转为 `Pose` 返回 | 位置 + 四元数 |
 
-完整实现位于 `nexis_code/nexis_core/robotics/fkine/fkine_solver_mdh.py`。
+完整实现位于 `Nexis_Code/nexis_core/robotics/fkine/fkine_solver_mdh.py`。
 
 #### 5.1.3 子求解器：Pinocchio 库调用
 
@@ -614,7 +614,7 @@ Pin 版调用 Pinocchio 库函数完成求解：
 | 1 | `forwardKinematics` 沿运动链逐关节传递位姿 | 各连杆系相对基座的位姿 |
 | 2 | `updateFramePlacement` 取出末端 frame 位姿，转为 `Pose` 返回 | 位置 + 四元数 |
 
-完整实现位于 `nexis_code/nexis_core/robotics/fkine/fkine_solver_pin.py`。
+完整实现位于 `Nexis_Code/nexis_core/robotics/fkine/fkine_solver_pin.py`。
 
 #### 5.1.4 注册与配置
 
@@ -661,7 +661,7 @@ arm.close()                                     # 机械臂停机
 
 #### 5.2.2 正运动学求解器的测试验证
 
-测试验证脚本位于 `nexis_code/test/fkine_test.py`，使用说明（新建环境、激活环境、安装依赖、切换目录、运行命令）见脚本头部注释。
+测试验证脚本位于 `Nexis_Code/test/fkine_test.py`，使用说明（新建环境、激活环境、安装依赖、切换目录、运行命令）见脚本头部注释。
 
 ![fkine_test_shot](./images/chapt2_fkine/fkine_test.png.jpg)
 
@@ -731,7 +731,7 @@ $$V \approx N\,h^3$$
 | `SOLVER` | 正运动学求解器注册名 | `"pin_fkine_solver"` |
 | `SHOW_MAX` | 画面最多显示的点数（统计仍用全部点） | 40_000 |
 
-对应脚本位于 `nexis_code/chapt/chapt2/chapt2_workspace.py`，使用说明（新建环境、激活环境、安装依赖、切换目录、运行命令）见脚本头部注释。
+对应脚本位于 `Nexis_Code/chapt/chapt2/chapt2_workspace.py`，使用说明（新建环境、激活环境、安装依赖、切换目录、运行命令）见脚本头部注释。
 
 > 💡 先用默认参数跑通并进行结果的整体性核对，再增大 `N_SAMPLES` 。
 
